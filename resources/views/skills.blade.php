@@ -2,23 +2,32 @@
 
 @section('content')
 
-<h2>Skills</h2>
+<h2 class="mb-4">Skills</h2>
+
+<div class="row skills-grid">
 
 @foreach($skills as $skill)
 
-<h5>{{ $skill->skill_name }}</h5>
+<div class="col-md-4 mb-4">
 
-<div class="progress mb-3">
+<div class="skill-card">
 
-<div class="progress-bar bg-danger"
-style="width: {{ $skill->skill_level }}%">
+<div class="card-img-top">
+<img src="{{ asset('images/' . $skill->image) }}" class="skill-img">
+</div>
 
-{{ $skill->skill_level }}%
+<h5 class="card-title">{{ $skill->skill_name }}</h5>
+
+<p class="card-text">
+{{ $skill->description }}
+</p>
 
 </div>
 
 </div>
 
 @endforeach
+
+</div>
 
 @endsection

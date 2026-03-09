@@ -2,22 +2,40 @@
 
 @section('content')
 
-<h2>Experience</h2>
+<h2 class="text-center mb-5">Experience</h2>
+
+<div class="container-fluid experience-wrapper">
+
+<div class="row g-4 justify-content-center">
 
 @foreach($experience as $exp)
 
-<div class="video-card mb-3">
+<div class="col-lg-3 col-md-6 d-flex">
 
-<h4>{{ $exp->company }}</h4>
+<div class="experience-card">
 
-<h6 class="text-danger">{{ $exp->role }}</h6>
+<div class="exp-content">
 
-<p>{{ $exp->duration }}</p>
+<h4 class="exp-company">{{ $exp->company }}</h4>
 
-<p>{{ $exp->description }}</p>
+<p class="exp-role">{{ $exp->role }}</p>
+
+<p class="exp-date">{{ $exp->duration }}</p>
+
+<p class="exp-desc">
+{{ $exp->description }}
+</p>
+
+</div>
+
+</div>
 
 </div>
 
 @endforeach
+
+</div>
+
+</div>
 
 @endsection

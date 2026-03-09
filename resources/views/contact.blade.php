@@ -2,17 +2,35 @@
 
 @section('content')
 
-<h2>Contact</h2>
+<h2 class="text-center mb-5">Contact</h2>
 
-<div class="video-card mt-4">
+<div class="container contact-wrapper">
 
-<p><strong>Email:</strong> {{ $contact->email }}</p>
+<div class="contact-box">
 
-<p><strong>Phone:</strong> {{ $contact->phone }}</p>
+<p>
+<strong>Email:</strong>
+{{ $contact->email }}
+</p>
 
-<p><strong>Location:</strong> {{ $contact->location }}</p>
+<p>
+<strong>Phone:</strong>
+{{ $contact->phone }}
+</p>
 
-<p><strong>Website:</strong> {{ $contact->website }}</p>
+<p>
+<strong>Location:</strong>
+{{ $contact->location }}
+</p>
+
+<p>
+<strong>Website:</strong>
+<a href="{{ $contact->website }}" target="_blank">
+{{ $contact->website }}
+</a>
+</p>
+
+</div>
 
 </div>
 

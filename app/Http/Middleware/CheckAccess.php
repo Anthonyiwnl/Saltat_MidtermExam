@@ -6,19 +6,19 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class PortfolioAccessMiddleware
+class CheckAccess
 {
     /**
      * Handle an incoming request.
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle($request, Closure $next)
     {
-        if(date('H') < 6){
-            return response('Portfolio accessible after 6AM only');
+        if (!auth()->check()) {
+            return redirect('/')->with('error', 'You must login to access this page.');
         }
-        
+
         return $next($request);
     }
 }
