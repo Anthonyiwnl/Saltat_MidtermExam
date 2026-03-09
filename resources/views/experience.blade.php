@@ -2,13 +2,11 @@
 
 @section('content')
 
-<h2 class="mb-4">Experience</h2>
+<h2>Experience</h2>
 
 @foreach($experience as $exp)
 
-<div class="card mb-3">
-
-<div class="card-body">
+<div class="video-card mb-3">
 
 <h4>{{ $exp->company }}</h4>
 
@@ -17,8 +15,6 @@
 <p>{{ $exp->duration }}</p>
 
 <p>{{ $exp->description }}</p>
-
-</div>
 
 </div>
 
